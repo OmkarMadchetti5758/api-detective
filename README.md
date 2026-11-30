@@ -26,7 +26,11 @@ requests. It runs entirely in your browser: **no data ever leaves your machine.*
 
 ## Screenshots
 
-_Add screenshots here (put the images in a `docs/` folder)._
+![Main panel](docs/panel.png)
+![JSON explorer](docs/json-tree.png)
+![API Filters](docs/filters.png)
+![API timing](docs/timing.png)
+![Headers panel](docs/headers.png)
 
 ## Install (development)
 
