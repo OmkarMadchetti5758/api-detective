@@ -14,6 +14,8 @@ interface State {
   filters: Filters
   sidebarWidth: number
   settingsLoaded: boolean
+  compareMode: boolean
+  compareIds: string[] // up to 2: [A, B]
   addRequest: (r: CapturedRequest) => void
   select: (id: string | null) => void
   setBody: (id: string, body: BodyState) => void
@@ -25,6 +27,8 @@ interface State {
   resetFilters: () => void
   setSidebarWidth: (width: number) => void
   applySettings: (settings: Settings) => void
+  toggleCompareMode: () => void
+  toggleCompareId: (id: string) => void
 }
 
 export const useStore = create<State>((set) => ({
@@ -34,6 +38,8 @@ export const useStore = create<State>((set) => ({
   filters: DEFAULT_FILTERS,
   sidebarWidth: DEFAULT_SETTINGS.sidebarWidth,
   settingsLoaded: false,
+  compareMode: false,
+  compareIds: [],
 
   addRequest: (r) =>
     set((s) => {
@@ -54,7 +60,7 @@ export const useStore = create<State>((set) => ({
 
   clear: () => {
     clearEntries()
-    set({ requests: [], selectedId: null })
+    set({ requests: [], selectedId: null, compareIds: [] })
   },
 
   toggleRecording: () => set((s) => ({ recording: !s.recording })),
@@ -76,12 +82,25 @@ export const useStore = create<State>((set) => ({
 
   setSidebarWidth: (sidebarWidth) => set({ sidebarWidth }),
 
-  // Called once, after saved settings have been read from chrome.storage.
   applySettings: (settings) =>
     set({
       filters: settings.filters,
       sidebarWidth: settings.sidebarWidth,
       recording: settings.recording,
       settingsLoaded: true,
+    }),
+
+  // Turning compare mode off forgets the picks.
+  toggleCompareMode: () =>
+    set((s) => ({ compareMode: !s.compareMode, compareIds: [] })),
+
+  // Click a picked row again to unpick it. A third pick replaces the oldest.
+  toggleCompareId: (id) =>
+    set((s) => {
+      if (s.compareIds.includes(id)) {
+        return { compareIds: s.compareIds.filter((x) => x !== id) }
+      }
+      if (s.compareIds.length < 2) return { compareIds: [...s.compareIds, id] }
+      return { compareIds: [s.compareIds[1], id] }
     }),
 }))

@@ -31,6 +31,8 @@ requests. It runs entirely in your browser: **no data ever leaves your machine.*
 ![API Filters](docs/filters.png)
 ![API timing](docs/timing.png)
 ![Headers panel](docs/headers.png)
+![Same API difference](docs/diff.png)
+
 
 ## Install (development)
 

@@ -9,20 +9,21 @@ function quote(value: string): string {
 }
 
 export function buildCurl(r: CapturedRequest): string {
-  const parts = ['curl', quote(r.url)]
+  // Each entry is one line of the final command.
+  const lines = [`curl ${quote(r.url)}`]
 
-  if (r.method.toUpperCase() !== 'GET') parts.push('-X', r.method.toUpperCase())
+  if (r.method.toUpperCase() !== 'GET') lines.push(`-X ${r.method.toUpperCase()}`)
 
   for (const h of r.requestHeaders) {
     const name = h.name.toLowerCase()
     if (name.startsWith(':') || SKIP.has(name)) continue
-    parts.push('-H', quote(`${h.name}: ${h.value}`))
+    lines.push(`-H ${quote(`${h.name}: ${h.value}`)}`)
   }
 
   // A cut-off body would be wrong, so only include complete bodies.
   if (r.requestBody && !r.requestBody.truncated) {
-    parts.push('--data-raw', quote(r.requestBody.text))
+    lines.push(`--data-raw ${quote(r.requestBody.text)}`)
   }
 
-  return parts.join(' \\\n  ')
+  return lines.join(' \\\n  ')
 }
