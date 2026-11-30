@@ -37,7 +37,7 @@ requests. It runs entirely in your browser: **no data ever leaves your machine.*
 Requirements: Node.js 18 or newer, Google Chrome.
 
 ```bash
-git clone https://github.com/<your-username>/api-detective.git
+git clone https://github.com/OmkarMadchetti5758/api-detective.git
 cd api-detective
 npm install
 npm run build
