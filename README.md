@@ -15,6 +15,7 @@ requests. It runs entirely in your browser: **no data ever leaves your machine.*
 - Export to JSON or HAR (importable in Chrome's Network tab)
 - Resizable layout, keyboard navigation, saved filters
 - API docs generator: turns captured requests into a Markdown document (endpoints, parameters, example responses)
+- Schema detection: generate a TypeScript interface or JSON Schema from any JSON response (and from many responses merged, in the generated docs)
 
 ## Privacy and security
 
@@ -34,6 +35,7 @@ requests. It runs entirely in your browser: **no data ever leaves your machine.*
 ![Headers panel](docs/headers.png)
 ![Same API difference](docs/diff.png)
 ![Downloadable .md file](docs/docs.png)
+![Response Schema view](docs/schemaView.png)
 
 
 ## Install (development)
