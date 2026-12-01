@@ -1,8 +1,9 @@
-import { useMemo, useRef } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { buildHar, buildJsonExport, downloadFile, exportFilename } from '../utils/export'
 import { filterRequests } from '../utils/filter'
 import CompareView from './CompareView'
 import Resizer from './components/Resizer'
+import DocsDialog from './DocsDialog'
 import FilterBar from './FilterBar'
 import RequestDetails from './RequestDetails'
 import RequestList from './RequestList'
@@ -17,6 +18,7 @@ export default function App() {
   useKeyboardNav()
 
   const bodyRef = useRef<HTMLDivElement>(null)
+  const [docsOpen, setDocsOpen] = useState(false)
 
   const requests = useStore((s) => s.requests)
   const filters = useStore((s) => s.filters)
@@ -61,6 +63,13 @@ export default function App() {
         >
           {compareMode ? 'Exit compare' : 'Compare'}
         </button>
+        <button
+          onClick={() => setDocsOpen(true)}
+          disabled={!canExport}
+          className="rounded bg-white/10 px-3 py-1 hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Docs
+        </button>
 
         <div className="ml-auto flex items-center gap-2">
           <span className="text-xs text-gray-500">Export ({visible.length})</span>
@@ -91,6 +100,8 @@ export default function App() {
         <Resizer containerRef={bodyRef} />
         <main className="min-w-0 flex-1">{compareMode ? <CompareView /> : <RequestDetails />}</main>
       </div>
+
+      {docsOpen && <DocsDialog onClose={() => setDocsOpen(false)} />}
     </div>
   )
 }
