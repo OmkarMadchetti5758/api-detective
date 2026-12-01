@@ -16,3 +16,7 @@ First public release.
 - API documentation generator (Markdown)
 - Schema detection (TypeScript and JSON Schema)
 - Resizable layout, keyboard navigation and saved settings
+
+## 0.2.0
+
+- Performance insights dialog

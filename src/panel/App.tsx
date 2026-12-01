@@ -5,6 +5,7 @@ import CompareView from './CompareView'
 import Resizer from './components/Resizer'
 import DocsDialog from './DocsDialog'
 import FilterBar from './FilterBar'
+import InsightsDialog from './InsightsDialog'
 import RequestDetails from './RequestDetails'
 import RequestList from './RequestList'
 import { useStore } from './store'
@@ -19,6 +20,7 @@ export default function App() {
 
   const bodyRef = useRef<HTMLDivElement>(null)
   const [docsOpen, setDocsOpen] = useState(false)
+  const [insightsOpen, setInsightsOpen] = useState(false)
 
   const requests = useStore((s) => s.requests)
   const filters = useStore((s) => s.filters)
@@ -64,6 +66,13 @@ export default function App() {
           {compareMode ? 'Exit compare' : 'Compare'}
         </button>
         <button
+          onClick={() => setInsightsOpen(true)}
+          disabled={!canExport}
+          className="rounded bg-white/10 px-3 py-1 hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40"
+        >
+          Insights
+        </button>
+        <button
           onClick={() => setDocsOpen(true)}
           disabled={!canExport}
           className="rounded bg-white/10 px-3 py-1 hover:bg-white/20 disabled:cursor-not-allowed disabled:opacity-40"
@@ -102,6 +111,7 @@ export default function App() {
       </div>
 
       {docsOpen && <DocsDialog onClose={() => setDocsOpen(false)} />}
+      {insightsOpen && <InsightsDialog onClose={() => setInsightsOpen(false)} />}
     </div>
   )
 }
