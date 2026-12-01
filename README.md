@@ -14,6 +14,7 @@ requests. It runs entirely in your browser: **no data ever leaves your machine.*
 - Response analyzer: failed requests, empty or malformed JSON, slow and large responses, plain-English HTTP error explanations
 - Export to JSON or HAR (importable in Chrome's Network tab)
 - Resizable layout, keyboard navigation, saved filters
+- API docs generator: turns captured requests into a Markdown document (endpoints, parameters, example responses)
 
 ## Privacy and security
 
@@ -32,6 +33,7 @@ requests. It runs entirely in your browser: **no data ever leaves your machine.*
 ![API timing](docs/timing.png)
 ![Headers panel](docs/headers.png)
 ![Same API difference](docs/diff.png)
+![Downloadable .md file](docs/docs.png)
 
 
 ## Install (development)
