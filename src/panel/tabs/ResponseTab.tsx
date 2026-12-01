@@ -2,9 +2,17 @@ import { useState } from 'react'
 import type { CapturedRequest } from '../../types'
 import CodeBlock from '../components/CodeBlock'
 import JsonViewer from '../components/JsonViewer'
+import SchemaView from '../components/SchemaView'
+
+const VIEWS = [
+  ['tree', 'Tree'],
+  ['raw', 'Raw'],
+  ['schema', 'Schema'],
+] as const
+type View = (typeof VIEWS)[number][0]
 
 export default function ResponseTab({ request: r }: { request: CapturedRequest }) {
-  const [view, setView] = useState<'tree' | 'raw'>('tree')
+  const [view, setView] = useState<View>('tree')
   const body = r.body
 
   if (body.status === 'idle' || body.status === 'loading') {
@@ -19,9 +27,8 @@ export default function ResponseTab({ request: r }: { request: CapturedRequest }
     )
   }
 
-  // A cut-off JSON body is no longer valid JSON, so the tree can't be used.
-  const canTree = body.isJson && !body.truncated
-  const showTree = canTree && view === 'tree'
+  // A cut-off JSON body is no longer valid JSON, so tree and schema can't be used.
+  const canParse = body.isJson && !body.truncated
 
   return (
     <div className="space-y-2">
@@ -30,17 +37,17 @@ export default function ResponseTab({ request: r }: { request: CapturedRequest }
           {body.isJson ? 'Valid JSON' : 'Plain text'}
           {r.responseMimeType && ` - ${r.responseMimeType}`}
         </span>
-        {canTree && (
+        {canParse && (
           <div className="ml-auto flex gap-1">
-            {(['tree', 'raw'] as const).map((v) => (
+            {VIEWS.map(([value, label]) => (
               <button
-                key={v}
-                onClick={() => setView(v)}
+                key={value}
+                onClick={() => setView(value)}
                 className={`rounded px-2 py-0.5 ${
-                  view === v ? 'bg-white/20 text-white' : 'bg-white/10 hover:bg-white/20'
+                  view === value ? 'bg-white/20 text-white' : 'bg-white/10 hover:bg-white/20'
                 }`}
               >
-                {v === 'tree' ? 'Tree' : 'Raw'}
+                {label}
               </button>
             ))}
           </div>
@@ -49,11 +56,13 @@ export default function ResponseTab({ request: r }: { request: CapturedRequest }
 
       {body.truncated && (
         <p className="text-xs text-amber-400">
-          Response was larger than 1 MB, so only the start is shown (tree view unavailable).
+          Response was larger than 1 MB, so only the start is shown (tree and schema views unavailable).
         </p>
       )}
 
-      {showTree ? <JsonViewer text={body.text} /> : <CodeBlock text={body.text} />}
+      {canParse && view === 'tree' && <JsonViewer text={body.text} />}
+      {canParse && view === 'schema' && <SchemaView text={body.text} />}
+      {(!canParse || view === 'raw') && <CodeBlock text={body.text} />}
     </div>
   )
 }

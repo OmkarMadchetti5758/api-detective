@@ -15,10 +15,12 @@ const DOT: Record<Severity, string> = {
 const Row = memo(function Row({
   r,
   selected,
+  compareLabel,
   onSelect,
 }: {
   r: CapturedRequest
   selected: boolean
+  compareLabel: string | null
   onSelect: (id: string) => void
 }) {
   const ref = useRef<HTMLButtonElement>(null)
@@ -38,6 +40,11 @@ const Row = memo(function Row({
       }`}
     >
       <div className="flex items-center gap-2 font-mono text-xs">
+        {compareLabel && (
+          <span className="rounded bg-green-500/20 px-1.5 font-semibold text-green-300">
+            {compareLabel}
+          </span>
+        )}
         <span className="w-12 text-gray-400">{r.method}</span>
         <span className={`w-8 ${statusColor(r.status)}`}>{r.status}</span>
         {severity && (
@@ -59,6 +66,9 @@ export default function RequestList() {
   const selectedId = useStore((s) => s.selectedId)
   const select = useStore((s) => s.select)
   const recording = useStore((s) => s.recording)
+  const compareMode = useStore((s) => s.compareMode)
+  const compareIds = useStore((s) => s.compareIds)
+  const toggleCompareId = useStore((s) => s.toggleCompareId)
 
   const visible = useMemo(() => filterRequests(requests, filters), [requests, filters])
 
@@ -75,11 +85,19 @@ export default function RequestList() {
     return <p className="p-4 text-xs text-gray-500">No requests match your filters.</p>
   }
 
+  // In compare mode a click picks A/B. Otherwise it opens the details.
+  const onSelect = compareMode ? toggleCompareId : select
+
   return (
     <>
-      {visible.map((r) => (
-        <Row key={r.id} r={r} selected={r.id === selectedId} onSelect={select} />
-      ))}
+      {visible.map((r) => {
+        const index = compareIds.indexOf(r.id)
+        const label = compareMode && index >= 0 ? (index === 0 ? 'A' : 'B') : null
+        const selected = compareMode ? label !== null : r.id === selectedId
+        return (
+          <Row key={r.id} r={r} selected={selected} compareLabel={label} onSelect={onSelect} />
+        )
+      })}
     </>
   )
 }

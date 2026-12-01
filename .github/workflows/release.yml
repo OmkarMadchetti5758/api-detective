@@ -1,0 +1,45 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+
+# Creating a release needs write access.
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      # Stops early if the tag doesn't match the manifest version.
+      - name: Check the tag matches the version
+        run: node scripts/check-version.mjs "$GITHUB_REF_NAME"
+
+      - run: npm test
+      - run: npm run build
+      - run: npm run check-dist
+
+      - name: Zip the extension
+        run: |
+          cd dist
+          zip -r "../api-detective-$GITHUB_REF_NAME.zip" .
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" "api-detective-$GITHUB_REF_NAME.zip" \
+            --title "API Detective $GITHUB_REF_NAME" \
+            --generate-notes \
+            --verify-tag
