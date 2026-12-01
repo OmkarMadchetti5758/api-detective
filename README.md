@@ -19,6 +19,7 @@ requests. It runs entirely in your browser: **no data ever leaves your machine.*
 - Resizable layout, keyboard navigation, saved filters
 - API docs generator: turns captured requests into a Markdown document (endpoints, parameters, example responses)
 - Schema detection: generate a TypeScript interface or JSON Schema from any JSON response (and from many responses merged, in the generated docs)
+- Performance insights: slowest requests (and where the time went), slowest endpoints, largest responses, repeated GET requests, uncompressed text responses and a per-host summary
 
 ## Privacy and security
 
@@ -39,6 +40,7 @@ requests. It runs entirely in your browser: **no data ever leaves your machine.*
 ![Same API difference](docs/diff.png)
 ![Downloadable .md file](docs/docs.png)
 ![Response Schema view](docs/schemaView.png)
+![API insights](docs/insights.png)
 
 ## Install from a release (no build needed)
 
