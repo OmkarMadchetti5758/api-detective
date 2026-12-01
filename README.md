@@ -5,6 +5,9 @@
 API Detective is a Chrome DevTools panel for inspecting and debugging API
 requests. It runs entirely in your browser: **no data ever leaves your machine.**
 
+![CI](https://github.com/OmkarMadchetti5758/api-detective/actions/workflows/ci.yml/badge.svg)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 ## Features
 
 - Live request capture inside a custom DevTools tab
@@ -37,6 +40,13 @@ requests. It runs entirely in your browser: **no data ever leaves your machine.*
 ![Downloadable .md file](docs/docs.png)
 ![Response Schema view](docs/schemaView.png)
 
+## Install from a release (no build needed)
+
+1. Download `api-detective-vX.Y.Z.zip` from the [Releases](../../releases) page.
+2. Unzip it into a folder.
+3. Open `chrome://extensions` and turn on **Developer mode**.
+4. Click **Load unpacked** and select the unzipped folder.
+5. Open DevTools (F12) and click the **API Detective** tab.
 
 ## Install (development)
 
